@@ -1,0 +1,52 @@
+[
+  {
+    "id": "1",
+    "nom": "Menthe verte",
+    "nomScientifique": "Mentha spicata",
+    "categorie": "Aromatique",
+    "exposition": "Mi-ombre",
+    "quantite": 8,
+    "prix": 15,
+    "image": ""
+  },
+  {
+    "id": "2",
+    "nom": "Olivier",
+    "nomScientifique": "Olea europaea",
+    "categorie": "Arbre fruitier",
+    "exposition": "Plein soleil",
+    "quantite": 3,
+    "prix": 120,
+    "image": ""
+  },
+  {
+    "id": "3",
+    "nom": "Aloe vera",
+    "nomScientifique": "Aloe barbadensis",
+    "categorie": "Succulente",
+    "exposition": "Plein soleil",
+    "quantite": 12,
+    "prix": 35,
+    "image": ""
+  },
+  {
+    "id": "4",
+    "nom": "Monstera",
+    "nomScientifique": "Monstera deliciosa",
+    "categorie": "Intérieur",
+    "exposition": "Mi-ombre",
+    "quantite": 5,
+    "prix": 85,
+    "image": ""
+  },
+  {
+    "id": "5",
+    "nom": "Basilic",
+    "nomScientifique": "Ocimum basilicum",
+    "categorie": "Aromatique",
+    "exposition": "Plein soleil",
+    "quantite": 20,
+    "prix": 10,
+    "image": ""
+  }
+]
