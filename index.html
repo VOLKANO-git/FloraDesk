@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FloraDesk — Gestion de pépinière</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#inventaire">Aller à l'inventaire</a>
+
+    <aside class="sidebar">
+      <header class="site-header">
+        <h1 class="logo">FloraDesk</h1>
+        <p class="tagline">Gestion de pépinière &amp; météo agricole</p>
+      </header>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#tableau-de-bord">Tableau de bord</a></li>
+          <li><a href="#meteo">Météo</a></li>
+          <li><a href="#inventaire">Inventaire</a></li>
+          <li><a href="#ajouter">Ajouter une plante</a></li>
+        </ul>
+      </nav>
+
+      <footer class="site-footer">
+        <p>FloraDesk · Sprint 3 · YouCode</p>
+      </footer>
+    </aside>
+
+    <main>
+      <section
+        id="tableau-de-bord"
+        class="dashboard"
+        aria-labelledby="titre-dashboard"
+      >
+        <h2 id="titre-dashboard">Tableau de bord</h2>
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <p class="kpi-label">Références</p>
+            <p class="kpi-value" id="kpi-references">—</p>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-label">Quantité totale</p>
+            <p class="kpi-value" id="kpi-quantite">—</p>
+          </article>
+          <article class="kpi-card">
+            <p class="kpi-label">Valeur du stock</p>
+            <p class="kpi-value" id="kpi-valeur">—</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="meteo" class="weather" aria-labelledby="titre-meteo">
+        <h2 id="titre-meteo">Météo par ville</h2>
+        <form id="form-meteo" class="weather-form" novalidate>
+          <div class="field">
+            <label for="ville">Ville</label>
+            <input
+              id="ville"
+              name="ville"
+              type="text"
+              list="villes"
+              placeholder="Ex. Agadir"
+              autocomplete="off"
+            />
+            <datalist id="villes">
+              <option value="Rabat"></option>
+              <option value="Agadir"></option>
+              <option value="Safi"></option>
+              <option value="Nador"></option>
+              <option value="Berkane"></option>
+            </datalist>
+          </div>
+          <button type="submit" class="btn btn-primary">Voir la météo</button>
+        </form>
+        <div
+          id="meteo-resultat"
+          class="weather-result"
+          aria-live="polite"
+        ></div>
+      </section>
+
+      <section
+        id="inventaire"
+        class="inventory"
+        aria-labelledby="titre-inventaire"
+      >
+        <h2 id="titre-inventaire">Inventaire</h2>
+
+        <div class="toolbar">
+          <div class="field">
+            <label for="recherche">Rechercher</label>
+            <input
+              id="recherche"
+              type="search"
+              placeholder="Nom commun ou scientifique"
+            />
+          </div>
+          <div class="field">
+            <label for="filtre-categorie">Catégorie</label>
+            <select id="filtre-categorie">
+              <option value="">Toutes</option>
+              <option value="Intérieur">Intérieur</option>
+              <option value="Aromatique">Aromatique</option>
+              <option value="Arbre fruitier">Arbre fruitier</option>
+              <option value="Succulente">Succulente</option>
+              <option value="Plante d'intérieur">Plante d'intérieur</option>
+              <option value="Plante ornementale">Plante ornementale</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tri">Trier par</label>
+            <select id="tri">
+              <option value="nom-az">Nom A-Z</option>
+              <option value="nom-za">Nom Z-A</option>
+              <option value="prix-asc">Prix croissant</option>
+              <option value="prix-desc">Prix décroissant</option>
+              <option value="quantite-asc">Quantité croissante</option>
+              <option value="quantite-desc">Quantité décroissante</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="liste-plantes" class="plant-grid" aria-live="polite"></div>
+        <p id="liste-vide" class="empty-state" hidden>
+          Aucune plante dans l'inventaire.
+        </p>
+      </section>
+
+      <section id="ajouter" class="add-form" aria-labelledby="titre-ajouter">
+        <h2 id="titre-ajouter">Ajouter une plante</h2>
+        <form id="form-plante" novalidate>
+          <div class="field">
+            <label for="nom">Nom <span aria-hidden="true">*</span></label>
+            <input
+              id="nom"
+              name="nom"
+              type="text"
+              required
+              aria-describedby="nom-aide nom-erreur"
+              aria-invalid="false"
+            />
+            <p id="nom-aide" class="hint">Obligatoire.</p>
+            <p id="nom-erreur" class="error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="nomScientifique">Nom scientifique</label>
+            <input
+              id="nomScientifique"
+              name="nomScientifique"
+              type="text"
+              aria-describedby="nomScientifique-erreur"
+              aria-invalid="false"
+            />
+            <p id="nomScientifique-erreur" class="error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="categorie">Catégorie</label>
+            <select id="categorie" name="categorie">
+              <option value="Intérieur">Intérieur</option>
+              <option value="Aromatique">Aromatique</option>
+              <option value="Arbre fruitier">Arbre fruitier</option>
+              <option value="Succulente">Succulente</option>
+              <option value="Plante d'intérieur">Plante d'intérieur</option>
+              <option value="Plante ornementale">Plante ornementale</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="exposition">Exposition</label>
+            <select id="exposition" name="exposition">
+              <option value="Plein soleil">Plein soleil</option>
+              <option value="Mi-ombre">Mi-ombre</option>
+              <option value="Lumière indirecte">Lumière indirecte</option>
+              <option value="Ombre">Ombre</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="quantite">Quantité</label>
+            <input
+              id="quantite"
+              name="quantite"
+              type="text"
+              inputmode="numeric"
+              aria-describedby="quantite-erreur"
+              aria-invalid="false"
+            />
+            <p id="quantite-erreur" class="error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="prix">Prix unitaire (DH)</label>
+            <input
+              id="prix"
+              name="prix"
+              type="text"
+              inputmode="decimal"
+              aria-describedby="prix-erreur"
+              aria-invalid="false"
+            />
+            <p id="prix-erreur" class="error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="image">URL de l'image (optionnelle)</label>
+            <input
+              id="image"
+              name="image"
+              type="url"
+              aria-describedby="image-erreur"
+              aria-invalid="false"
+            />
+            <p id="image-erreur" class="error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="btn-submit" class="btn btn-primary">
+              Ajouter à l'inventaire
+            </button>
+            <button
+              type="button"
+              id="btn-annuler"
+              class="btn btn-secondary"
+              hidden
+            >
+              Annuler
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
