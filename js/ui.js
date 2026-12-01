@@ -15,7 +15,7 @@ export function afficher(liste) {
 
 function carte(p) {
   return `
-    <article class="plant-card">w
+    <article class="plant-card">
       ${p.quantite <= 5 ? '<span class="badge-critique">Stock critique</span>' : ""}
       ${p.image ? `<img src="${echap(p.image)}" alt="" width="120">` : ""}
       <h3>${echap(p.nom)}</h3>
