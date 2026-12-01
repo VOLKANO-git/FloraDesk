@@ -43,4 +43,3 @@ export function valider(champ, valeur) {
   const [regex, message] = regles[champ] || [/.*/, ""];
   return regex.test(valeur.trim()) ? "" : message;
 }
-
