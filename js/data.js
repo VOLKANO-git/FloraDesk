@@ -30,3 +30,7 @@ const regles = {
   prix: [/^\d+(\.\d{1,2})?$/, "Prix en DH (ex. 15 ou 15.50)."],
   image: [/^(https:\/\/\S+)?$/, "Lien https complet, ou laisser vide."],
 };
+export function valider(champ, valeur) {
+  const [regex, message] = regles[champ] || [/.*/, ""];
+  return regex.test(valeur.trim()) ? "" : message;
+}
