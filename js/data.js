@@ -20,3 +20,4 @@ export function modifier(id, p) {
 export function supprimer(id) {
   plantes = plantes.filter((x) => x.id !== id);
 }
+ 
