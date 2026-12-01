@@ -9,19 +9,25 @@
   <body>
     <a class="skip-link" href="#inventaire">Aller à l'inventaire</a>
 
-    <header class="site-header">
-      <h1 class="logo">FloraDesk</h1>
-      <p class="tagline">Gestion de pépinière &amp; météo agricole</p>
-    </header>
+    <aside class="sidebar">
+      <header class="site-header">
+        <h1 class="logo">FloraDesk</h1>
+        <p class="tagline">Gestion de pépinière &amp; météo agricole</p>
+      </header>
 
-    <nav class="site-nav" aria-label="Navigation principale">
-      <ul>
-        <li><a href="#tableau-de-bord">Tableau de bord</a></li>
-        <li><a href="#meteo">Météo</a></li>
-        <li><a href="#inventaire">Inventaire</a></li>
-        <li><a href="#ajouter">Ajouter une plante</a></li>
-      </ul>
-    </nav>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#tableau-de-bord">Tableau de bord</a></li>
+          <li><a href="#meteo">Météo</a></li>
+          <li><a href="#inventaire">Inventaire</a></li>
+          <li><a href="#ajouter">Ajouter une plante</a></li>
+        </ul>
+      </nav>
+
+      <footer class="site-footer">
+        <p>FloraDesk · Sprint 3 · YouCode</p>
+      </footer>
+    </aside>
 
     <main>
       <section
@@ -142,7 +148,14 @@
 
           <div class="field">
             <label for="nomScientifique">Nom scientifique</label>
-            <input id="nomScientifique" name="nomScientifique" type="text" />
+            <input
+              id="nomScientifique"
+              name="nomScientifique"
+              type="text"
+              aria-describedby="nomScientifique-erreur"
+              aria-invalid="false"
+            />
+            <p id="nomScientifique-erreur" class="error" aria-live="polite"></p>
           </div>
 
           <div class="field">
@@ -202,15 +215,23 @@
             <p id="image-erreur" class="error" aria-live="polite"></p>
           </div>
 
-          <button type="submit" class="btn btn-primary">
-            Ajouter à l'inventaire
-          </button>
+          <div class="form-actions">
+            <button type="submit" id="btn-submit" class="btn btn-primary">
+              Ajouter à l'inventaire
+            </button>
+            <button
+              type="button"
+              id="btn-annuler"
+              class="btn btn-secondary"
+              hidden
+            >
+              Annuler
+            </button>
+          </div>
         </form>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>FloraDesk · Sprint 3 · YouCode</p>
-    </footer>
+    <script type="module" src="js/app.js"></script>
   </body>
 </html>
