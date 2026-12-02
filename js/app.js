@@ -89,7 +89,6 @@ $("liste-plantes").addEventListener("click", (e) => {
   }
 });
 
-// Démarrage
 chargerPlantes()
   .then(rafraichir)
   .catch(() => {
