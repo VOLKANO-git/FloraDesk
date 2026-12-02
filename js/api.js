@@ -25,4 +25,18 @@ export async function meteoVille(ville) {
     throw new Error(`Ville introuvable : ${ville}`);
   }
   const { latitude, longitude, name, country } = geo.results[0];
+  const data = await getJson(
+    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}` +
+      "&current=temperature_2m,relative_humidity_2m,precipitation,wind_speed_10m&timezone=auto",
+  );
+  const actuel = data.current;
+
+  return {
+    ville: `${name}, ${country}`,
+    temperature: actuel.temperature_2m,
+    humidite: actuel.relative_humidity_2m,
+    pluie: actuel.precipitation,
+    vent: actuel.wind_speed_10m,
+    conseil: conseil(actuel.temperature_2m, actuel.precipitation),
+  };
 }
