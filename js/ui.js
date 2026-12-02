@@ -1,23 +1,49 @@
 export const $ = (id) => document.getElementById(id);
 
-const echap = (t) =>
-  String(t).replace(/[<>&"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const page = {
+  references: $("kpi-references"),
+  quantite: $("kpi-quantite"),
+  valeur: $("kpi-valeur"),
+  listeVide: $("liste-vide"),
+  liste: $("liste-plantes"),
+  meteo: $("meteo-resultat"),
+};
+const echap = (texte) =>
+  String(texte).replace(/[<>&"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const CHAMPS = [
+  "nom",
+  "nomScientifique",
+  "categorie",
+  "exposition",
+  "quantite",
+  "prix",
+  "image",
+];
 
-export function afficher(liste) {
-  $("kpi-references").textContent = liste.length;
-  $("kpi-quantite").textContent = liste.reduce((s, p) => s + p.quantite, 0);
-  $("kpi-valeur").textContent =
-    liste.reduce((s, p) => s + p.quantite * p.prix, 0) + " DH";
+export function afficherKpis(plantes) {
+  const somme = (calcul) => plantes.reduce((total, p) => total + calcul(p), 0);
 
-  $("liste-vide").hidden = liste.length > 0;
-  $("liste-plantes").innerHTML = liste.map(carte).join("");
+  page.references.textContent = plantes.length;
+  page.quantite.textContent = somme((p) => p.quantite);
+  page.valeur.textContent = somme((p) => p.quantite * p.prix) + " DH";
+}
+export function afficherListe(liste, message) {
+  page.listeVide.textContent = message;
+  page.listeVide.hidden = liste.length > 0;
+  page.liste.innerHTML = liste.map(carte).join("");
 }
 
 function carte(p) {
+  const badge =
+    p.quantite <= 5 ? '<span class="badge-critique">Stock critique</span>' : "";
+  const image = p.image
+    ? `<img src="${echap(p.image)}" alt="" width="120">`
+    : "";
+
   return `
     <article class="plant-card">
-      ${p.quantite <= 5 ? '<span class="badge-critique">Stock critique</span>' : ""}
-      ${p.image ? `<img src="${echap(p.image)}" alt="" width="120">` : ""}
+      ${badge}
+      ${image}
       <h3>${echap(p.nom)}</h3>
       <p class="latin">${echap(p.nomScientifique)}</p>
       <p>${echap(p.categorie)} · ${echap(p.exposition)}</p>
@@ -28,18 +54,23 @@ function carte(p) {
       </div>
     </article>`;
 }
+
+export function afficherMeteo(m) {
+  page.meteo.innerHTML = `
+    <div class="meteo-card">
+      <h3>${echap(m.ville)}</h3>
+      <p>Température : ${m.temperature} °C · Humidité : ${m.humidite} % · Vent : ${m.vent} km/h</p>
+      <p>Pluie : ${m.pluie} mm</p>
+      <p class="conseil">${echap(m.conseil)}</p>
+    </div>`;
+}
+export function afficherMeteoMessage(message) {
+  page.meteo.innerHTML = `<p class="empty-state">${echap(message)}</p>`;
+}
 export function remplir(form, p) {
-  for (const champ of [
-    "nom",
-    "nomScientifique",
-    "categorie",
-    "exposition",
-    "quantite",
-    "prix",
-    "image",
-  ]) {
+  CHAMPS.forEach((champ) => {
     form.elements[champ].value = p[champ];
-  }
+  });
 }
 export function erreur(champ, message) {
   $(champ + "-erreur").textContent = message;
