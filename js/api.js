@@ -13,7 +13,7 @@ async function getJson(url) {
 
 function conseil(temperature, pluie) {
   if (pluie >= 5) return "Inutile d'arroser : il pleut.";
-  if (temperature >= 30) return "Arroser matin et soir : il fait très chaud.";
+  if (temperature >= 30) return "Arroser soir : il fait très chaud.";
   return "Arrosage normal.";
 }
 
