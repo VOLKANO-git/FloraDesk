@@ -7,7 +7,7 @@ export function afficherKpis(plantes) {
   const somme = (f) => plantes.reduce((total, p) => total + f(p), 0);
   $("kpi-references").textContent = plantes.length;
   $("kpi-quantite").textContent = somme((p) => p.quantite);
-  $("kpi-valeur").textContent = somme((p) => p.quantite * p.prix) + " DH";
+  $("kpi-valeur ").textContent = somme((p) => p.quantite * p.prix) + " DH";
 }
 export function afficherListe(liste, message) {
   $("liste-vide").textContent = message;
